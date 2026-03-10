@@ -1,0 +1,115 @@
+================================================================
+  PicBlender — 100% FREE Deploy Guide
+  Supabase (Database) + Render (App hosting)
+  Works perfectly from India — No credit card needed
+================================================================
+
+TOTAL TIME: ~10 minutes
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PART 1 — CREATE FREE DATABASE ON SUPABASE (~4 mins)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1 — Sign up on Supabase
+  1. Go to https://supabase.com
+  2. Click "Start for free"
+  3. Sign up with GitHub (recommended) or email
+  4. No credit card needed ✅
+
+STEP 2 — Create a new project
+  1. Click "New Project"
+  2. Name it: picblender
+  3. Set a database password (SAVE THIS — you need it later!)
+  4. Region: Select "South Asia (Mumbai)" — closest to India 🇮🇳
+  5. Click "Create new project"
+  6. Wait ~2 minutes for it to be ready
+
+STEP 3 — Create your users table
+  1. In Supabase Dashboard, click "SQL Editor" in left sidebar
+  2. Click "New query"
+  3. Copy and paste the ENTIRE contents of server/schema.sql
+  4. Click the green "Run" button
+  5. You should see: "users table is ready!" ✅
+
+STEP 4 — Get your DATABASE_URL
+  1. Click "Project Settings" (gear icon) in left sidebar
+  2. Click "Database" tab
+  3. Scroll down to "Connection string"
+  4. Select "URI" tab
+  5. Copy the connection string — looks like:
+     postgresql://postgres:[YOUR-PASSWORD]@db.xxxx.supabase.co:5432/postgres
+  6. Replace [YOUR-PASSWORD] with the password you set in Step 2
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PART 2 — PUSH CODE TO GITHUB (~2 mins)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 5 — Upload to GitHub
+  Option A (easier): Go to github.com → New repo → upload files manually
+  Option B (terminal):
+    git init
+    git add .
+    git commit -m "picblender supabase build"
+    git remote add origin https://github.com/YOUR_USERNAME/picblender.git
+    git push -u origin main
+
+  ⚠️ Make sure .env is in .gitignore — never push real passwords!
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PART 3 — DEPLOY ON RENDER (~4 mins)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 6 — Create Render account
+  1. Go to https://render.com
+  2. Sign up free with GitHub
+
+STEP 7 — Create Web Service
+  1. Click "New +" → "Web Service"
+  2. Connect your GitHub repo (picblender)
+  3. Fill in settings:
+       Name:           picblender
+       Runtime:        Node
+       Build Command:  npm install
+       Start Command:  npm start
+  4. Click "Create Web Service"
+
+STEP 8 — Add environment variables
+  1. Go to your service → "Environment" tab
+  2. Click "Add Environment Variable"
+  3. Add these:
+
+     Key: DATABASE_URL
+     Value: (paste your full Supabase URI from Step 4)
+
+     Key: NODE_ENV
+     Value: production
+
+     Key: ALLOWED_ORIGIN
+     Value: https://your-app-name.onrender.com
+            (replace with your actual Render URL)
+
+  4. Click "Save Changes" — Render redeploys automatically
+
+STEP 9 — Check it works!
+  1. Go to Render → Logs tab
+  2. You should see:
+     ✓ Connected to Supabase PostgreSQL
+
+  3. Visit your app URL → login page loads ✅
+  4. Register an account → it saves to Supabase ✅
+  5. Login → it works! ✅
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FREE TIER LIMITS (both are very generous for students)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Supabase Free:  500MB database, unlimited API calls, never expires
+  Render Free:    App sleeps after 15min of no traffic
+                  (wakes up in ~30 seconds when someone visits)
+
+================================================================
+  YOU'RE DONE! Login works. Database works. 100% FREE. 🎉
+================================================================
